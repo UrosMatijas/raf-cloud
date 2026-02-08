@@ -1,0 +1,50 @@
+<div class="card">
+  <div class="toolbar"><h2>Претрага машина</h2></div>
+
+  <div class="row">
+    <div class="col">
+      <label>Назив</label>
+      <input [(ngModel)]="query.name" (input)="apply()" placeholder="vm-...">
+    </div>
+    <div class="col">
+      <label>Стање</label>
+      <select [(ngModel)]="query.state" (change)="apply()">
+        <option value="">Све</option>
+        <option value="ON">Упаљена</option>
+        <option value="OFF">Угашена</option>
+      </select>
+    </div>
+    <div class="col">
+      <label>Почетни датум</label>
+      <input type="date" [(ngModel)]="query.from" (change)="apply()">
+    </div>
+    <div class="col">
+      <label>Крајњи датум</label>
+      <input type="date" [(ngModel)]="query.to" (change)="apply()">
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th>Назив</th><th>Статус</th><th>Креирана</th><th>Аутор</th></tr><th>Options</th></thead>
+    <tbody>
+    <tr *ngFor="let m of filtered">
+      <td>{{m.name}}</td>
+      <td>{{m.state}}</td>
+      <td>{{m.createdAt | date:'yyyy-MM-dd'}}</td>
+      <td>{{m.createdByEmail}}</td>
+      <td><div class="schedule-inline">
+        <select [(ngModel)]="opMap[m.id]" [ngModelOptions]="{standalone:true}">
+          <option [ngValue]="null">— Одабери операцију —</option>
+          <option *ngFor="let o of ops" [ngValue]="o">
+            {{ o === 'START' ? 'Упали' : o === 'STOP' ? 'Угаси' : 'Рестартуј' }}
+          </option>
+        </select>
+
+        <input [(ngModel)]="whenMap[m.id]" type="datetime-local" [ngModelOptions]="{standalone:true}">
+
+        <button (click)="schedule(m.id)">Закажи</button>
+      </div></td>
+    </tr>
+    </tbody>
+  </table>
+</div>

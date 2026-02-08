@@ -1,0 +1,12 @@
+<div class="toolbar">
+  <div class="nav">
+    <a routerLink="/users" routerLinkActive="active">Корисници</a>
+    <a routerLink="/machines" routerLinkActive="active">Машине</a>
+    <a routerLink="/machines/new" routerLinkActive="active">Нова машина</a>
+    <a routerLink="/errors" routerLinkActive="active">Грешке</a>
+  </div>
+  <div>
+    <span *ngIf="auth.currentUser()">Пријављен: {{auth.currentUser()?.email}}</span>
+    <button class="btn" (click)="logout()">Одјава</button>
+  </div>
+</div>

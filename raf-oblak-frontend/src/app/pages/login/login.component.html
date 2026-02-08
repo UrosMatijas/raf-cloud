@@ -1,0 +1,16 @@
+<div class="card" style="max-width:420px;margin:80px auto;">
+  <h2>Пријава</h2>
+  <div class="row">
+    <div class="col">
+      <label>Имејл</label>
+      <input [(ngModel)]="email" type="email" placeholder="user@example.com">
+    </div>
+    <div class="col">
+      <label>Лозинка</label>
+      <input [(ngModel)]="password" type="password" placeholder="********">
+    </div>
+  </div>
+  <div *ngIf="error" class="form-error" style="color: red;margin:8px 0">{{error}}</div>
+  <button class="btn btn-primary" (click)="submit()">Улогуј се</button>
+  <p class="empty">Тест налози: admin@raf.rs / admin, mika@example.com / mika, pera@example.com / pera</p>
+</div>

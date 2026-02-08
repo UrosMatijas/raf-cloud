@@ -1,0 +1,11 @@
+<div class="card">
+  <div class="toolbar">
+    <h2>Нова машина</h2>
+    <a class="btn" routerLink="/machines">Назад на претрагу</a>
+  </div>
+  <label>Назив машине</label>
+  <input [(ngModel)]="name" placeholder="vm-delta">
+  <div class="form-error" *ngIf="errorMsg && errorMsg.includes('обавезан')">{{errorMsg}}</div>
+  <button class="btn btn-primary" (click)="create()">Направи</button>
+  <div *ngIf="errorMsg && !errorMsg.includes('обавезан')" class="badge" style="margin-top:8px">{{errorMsg}}</div>
+</div>

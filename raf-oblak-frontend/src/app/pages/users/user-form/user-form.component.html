@@ -1,0 +1,42 @@
+<div class="card">
+  <div class="toolbar">
+    <h2>{{isEdit ? 'Ажурирање корисника' : 'Нови корисник'}}</h2>
+    <a class="btn" routerLink="/users">Назад</a>
+  </div>
+
+  <div class="row">
+    <div class="col">
+      <label>Име</label>
+      <input [(ngModel)]="model.firstName">
+    </div>
+    <div class="col">
+      <label>Презиме</label>
+      <input [(ngModel)]="model.lastName">
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      <label>Имејл</label>
+      <input [(ngModel)]="model.email" [readonly]="isEdit">
+    </div>
+    <div class="col">
+      <label>Лозинка</label>
+      <input [(ngModel)]="model.password" type="password">
+    </div>
+  </div>
+
+  <h3>Дозволе</h3>
+  <div class="row">
+    <div class="col" *ngFor="let p of allPerms">
+      <label style="display:flex;gap:8px;align-items:center">
+        <input type="checkbox" [checked]="model.permissions.includes(p)" (change)="togglePerm(p, $any($event.target).checked)"> {{p}}
+      </label>
+    </div>
+  </div>
+
+  <div *ngIf="errors.length" class="form-error" style="color: red;margin:8px 0">
+    <div *ngFor="let e of errors">{{e}}</div>
+  </div>
+
+  <button class="btn btn-primary" (click)="save()">Сачувај</button>
+</div>

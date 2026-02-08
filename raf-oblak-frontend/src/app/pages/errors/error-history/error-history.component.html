@@ -1,0 +1,15 @@
+<div class="card">
+  <div class="toolbar"><h2>Историја грешака</h2></div>
+  <table>
+    <thead><tr><th>Машина</th><th>Операција</th><th>Датум</th><th>Порука</th><th>Корисник</th></tr></thead>
+    <tbody>
+    <tr *ngFor="let e of errors">
+      <td>{{e.machineId}}</td>
+      <td>{{e.operation}}</td>
+      <td>{{e.whenAt | date:'yyyy-MM-dd HH:mm'}}</td>
+      <td>{{e.message}}</td>
+    </tr>
+    </tbody>
+  </table>
+  <p *ngIf="!errors.length" class="empty">Нема забележених грешака за ваш налог.</p>
+</div>

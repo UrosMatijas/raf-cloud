@@ -1,0 +1,22 @@
+<div class="card">
+  <div class="toolbar">
+    <h2>Корисници</h2>
+    <a class="btn btn-primary" routerLink="/users/new">Додај корисника</a>
+  </div>
+  <table>
+    <thead>
+    <tr><th>Име</th><th>Презиме</th><th>Имејл</th><th>Дозволе</th><th></th></tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let u of users">
+      <td>{{u.firstName}}</td>
+      <td>{{u.lastName}}</td>
+      <td><a [routerLink]="['/users', u.id]">{{u.email}}</a></td>
+      <td>
+        <span class="badge" *ngFor="let p of u.permissions">{{p}}</span>
+      </td>
+      <td><button (click)="remove(u.id)" class="btn btn-danger btn-sm">Obriši</button></td>
+    </tr>
+    </tbody>
+  </table>
+</div>
